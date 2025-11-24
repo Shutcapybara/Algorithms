@@ -1,8 +1,7 @@
 from bst import BST
+from AVL_tree import AVL
 
-
-root = BST(1)
+root = AVL(3)
 root.insert(2)
-root.insert(3)
-root.insert(0)
-root.draw_tree()
+root.insert(1)
+root.draw_tree_Bal()

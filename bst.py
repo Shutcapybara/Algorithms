@@ -5,17 +5,11 @@ class BST(treeNode):
 
     # add a node into the binary search tree
     def insert(self, value):
-        # if the value is less the the current value
         if value < self.val:
-            if self.left:
-                self.left.insert(value)
-            else:
-                self.left = BST(value)
+            self.left = self.left.insert(value) if self.left else BST(value)
         elif value > self.val:
-            if self.right:
-                self.right.insert(value)
-            else:
-                self.right = BST(value)
+            self.right = self.right.insert(value) if self.right else BST(value)
+        return self
 
     def find(self, value):
         if value == self.val:
